@@ -222,7 +222,7 @@ class Max(Function):
             return sympy_constants.NegativeInfinity
         elif len(args) == 1:
             return args[0]
-        elif all(isinstance(n, (Integer, Float, Rational)) for n in args):
+        elif all(n.is_comparable for n in args):
             return max(args)
 
 
