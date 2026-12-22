@@ -291,8 +291,8 @@ def _(sequence: GeometricSequence, backend: SymbolicBackend) -> GeometricSequenc
 def _(sequence: ClosedFormSequence, backend: SymbolicBackend) -> ClosedFormSequenceV1:
     return ClosedFormSequenceV1(
         type=sequence.type,
-        sum=backend.serialize(sequence.sum),
-        prod=backend.serialize(sequence.prod),
+        sum=backend.serialize(sequence.sum) if sequence.sum is not None else None,
+        prod=backend.serialize(sequence.prod) if sequence.prod is not None else None,
         num_terms_symbol=backend.serialize(sequence.num_terms_symbol),
     )
 
